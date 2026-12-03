@@ -24,7 +24,8 @@ jobs:
           unzip -oq game-source.zip -d source
           GAME_HTML="$(find source -type f -name index.html -print -quit)"
           test -n "$GAME_HTML" || { echo "No se encontró index.html dentro del ZIP"; exit 1; }
-          cp "$GAME_HTML" app/src/main/assets/index.html
+          GAME_DIR="$(dirname "$GAME_HTML")"
+          cp -a "$GAME_DIR"/. app/src/main/assets/
 
       - name: Create Android project
         run: |
@@ -154,6 +155,8 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools,platforms;android-35,build-tools;35.0.0
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
